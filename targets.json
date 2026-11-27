@@ -1,0 +1,602 @@
+{
+  "baseUrl": "http://localhost:4280",
+  "format": "1",
+  "outDir": "screenshots",
+  "targets": [
+    {
+      "module": "01-Public",
+      "name": "Halaman Landing / Katalog Restoran",
+      "route": "/",
+      "role": "Public"
+    },
+    {
+      "module": "01-Public",
+      "name": "Detail Restoran - Tab Menu Pilihan",
+      "route": "/restaurants/r1",
+      "role": "Public",
+      "waitForSelector": ".menu-grid"
+    },
+    {
+      "module": "01-Public",
+      "name": "Detail Restoran - Tab Ulasan Pelanggan",
+      "route": "/restaurants/r1",
+      "role": "Public",
+      "tabSelector": ".tab-line button:nth-child(2)",
+      "waitForSelector": ".reviews-grid"
+    },
+    {
+      "module": "01-Public",
+      "name": "Detail Restoran - Tab Tentang Restoran",
+      "route": "/restaurants/r1",
+      "role": "Public",
+      "tabSelector": ".tab-line button:nth-child(3)",
+      "waitForSelector": ".about-panel"
+    },
+    {
+      "module": "01-Public",
+      "name": "Detail Restoran - Modal Pilihan Menu & Add-on",
+      "route": "/restaurants/r1",
+      "role": "Public",
+      "clickSelector": ".menu-card",
+      "isOverlay": true
+    },
+    {
+      "module": "01-Public",
+      "name": "Keranjang Belanja (Tamu)",
+      "route": "/cart",
+      "role": "Public"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Masuk / Login",
+      "route": "/login",
+      "role": "Public",
+      "isOverlay": true
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Daftar Akun / Register",
+      "route": "/register",
+      "role": "Public",
+      "isOverlay": true
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Lupa Kata Sandi",
+      "route": "/forgot-password",
+      "role": "Public",
+      "isOverlay": true
+    },
+    {
+      "module": "02-User-Portal",
+      "name": "Menu: Jelajahi Restoran (Pelanggan)",
+      "route": "/",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4e8ea4c8-34db-43bd-bcd1-7042d3a397c86b5f6976-ee3c-4b9f-814e-35b14558112d",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ]
+    },
+    {
+      "module": "02-User-Portal",
+      "name": "Menu: Pesanan Saya - Tab Semua",
+      "route": "/orders",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4e8ea4c8-34db-43bd-bcd1-7042d3a397c86b5f6976-ee3c-4b9f-814e-35b14558112d",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".orders-grid"
+    },
+    {
+      "module": "02-User-Portal",
+      "name": "Pesanan Saya - Tab Sedang Berjalan",
+      "route": "/orders",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4e8ea4c8-34db-43bd-bcd1-7042d3a397c86b5f6976-ee3c-4b9f-814e-35b14558112d",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "tabSelector": ".tab-line button:nth-child(2)"
+    },
+    {
+      "module": "02-User-Portal",
+      "name": "Pesanan Saya - Tab Riwayat",
+      "route": "/orders",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4e8ea4c8-34db-43bd-bcd1-7042d3a397c86b5f6976-ee3c-4b9f-814e-35b14558112d",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "tabSelector": ".tab-line button:nth-child(3)"
+    },
+    {
+      "module": "02-User-Portal",
+      "name": "Detail Pesanan & Status Pelacakan",
+      "route": "/orders/seed-order-84",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4e8ea4c8-34db-43bd-bcd1-7042d3a397c86b5f6976-ee3c-4b9f-814e-35b14558112d",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".panel"
+    },
+    {
+      "module": "02-User-Portal",
+      "name": "Menu: Profil & Alamat",
+      "route": "/profile",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4e8ea4c8-34db-43bd-bcd1-7042d3a397c86b5f6976-ee3c-4b9f-814e-35b14558112d",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".profile-layout"
+    },
+    {
+      "module": "02-User-Portal",
+      "name": "Aksi Profil: Modal Tambah Alamat Baru",
+      "route": "/profile",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4e8ea4c8-34db-43bd-bcd1-7042d3a397c86b5f6976-ee3c-4b9f-814e-35b14558112d",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "clickSelector": "button:has-text('Tambah alamat')",
+      "isOverlay": true
+    },
+    {
+      "module": "02-User-Portal",
+      "name": "Menu: Notifikasi Pelanggan",
+      "route": "/notifications",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4e8ea4c8-34db-43bd-bcd1-7042d3a397c86b5f6976-ee3c-4b9f-814e-35b14558112d",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".container-main"
+    },
+    {
+      "module": "02-User-Portal",
+      "name": "Menu: Keranjang & Checkout",
+      "route": "/checkout",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4e8ea4c8-34db-43bd-bcd1-7042d3a397c86b5f6976-ee3c-4b9f-814e-35b14558112d",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".checkout-layout"
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Menu: Ringkasan Restoran",
+      "route": "/restaurant",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".stats-grid"
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Menu: Pesanan Masuk & Operasional",
+      "route": "/restaurant/orders",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": "table"
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Menu: Menu Makanan Restoran",
+      "route": "/restaurant/menu",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".managed-menu-grid"
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Aksi Menu: Modal Tambah Menu Baru",
+      "route": "/restaurant/menu",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "clickSelector": "button:has-text('Tambah menu')",
+      "isOverlay": true
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Menu: Kategori Menu Restoran",
+      "route": "/restaurant/categories",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": "table"
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Aksi Kategori: Modal Tambah Kategori Baru",
+      "route": "/restaurant/categories",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "clickSelector": "button:has-text('Kategori baru')",
+      "isOverlay": true
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Menu: Laporan Penjualan Restoran",
+      "route": "/restaurant/reports",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".stats-grid"
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Menu: Profil Restoran",
+      "route": "/restaurant/profile",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".restaurant-profile-view"
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Aksi Profil: Modal Ubah Profil Restoran",
+      "route": "/restaurant/profile",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "clickSelector": "button:has-text('Ubah profil')",
+      "isOverlay": true
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Menu: Tim Restoran",
+      "route": "/restaurant/staff",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": "table"
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Aksi Tim: Modal Tambah Anggota Tim",
+      "route": "/restaurant/staff",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "clickSelector": "button:has-text('Tambah anggota')",
+      "isOverlay": true
+    },
+    {
+      "module": "03-Restaurant-Workspace",
+      "name": "Menu Sekunder: Halaman Pelanggan (Mode Manajer)",
+      "route": "/",
+      "role": "Manager",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "4b945ab4-e1cd-41fa-8fc3-19bc4eb7b3c3fa1a8a55-e793-4093-af79-04f251987b2c",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ]
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Ringkasan Platform",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".stats-grid"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Restoran Platform",
+      "route": "/admin/restaurants",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": "table"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Aksi Restoran: Modal Daftarkan Restoran",
+      "route": "/admin/restaurants",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "clickSelector": "button:has-text('Daftarkan restoran')",
+      "isOverlay": true
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Pengguna Platform",
+      "route": "/admin/users",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": "table"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Kategori Makanan Platform",
+      "route": "/admin/categories",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": "table"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Aksi Kategori: Modal Tambah Kategori Platform",
+      "route": "/admin/categories",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "clickSelector": "button:has-text('Kategori baru')",
+      "isOverlay": true
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Promosi & Diskon",
+      "route": "/admin/promotions",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": "table"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Aksi Promosi: Modal Buat Promo Baru",
+      "route": "/admin/promotions",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "clickSelector": "button:has-text('Promo baru')",
+      "isOverlay": true
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Transaksi Platform",
+      "route": "/admin/transactions",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": "table"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Audit Log Platform",
+      "route": "/admin/audit",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": "table"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Aksi Audit: Modal Rincian Audit Diff",
+      "route": "/admin/audit",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "clickSelector": "button:has-text('Lihat perubahan')",
+      "isOverlay": true
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Worker & Kesehatan Sistem",
+      "route": "/admin/jobs",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".health-grid"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Pengaturan Platform",
+      "route": "/admin/settings",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".panel"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu Sekunder: Halaman Pelanggan (Mode Admin)",
+      "route": "/",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "foodorder_session",
+          "value": "7447dd8a-06e2-4221-a56c-7fcfef18303164863eb6-1389-410b-9e29-fa9f685cd874",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ]
+    }
+  ]
+}

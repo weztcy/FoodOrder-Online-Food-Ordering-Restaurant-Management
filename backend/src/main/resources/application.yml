@@ -1,0 +1,38 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:55480/foodorder}
+    username: ${DB_USER:foodorder}
+    password: ${DB_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:56380}
+      timeout: 500ms
+      connect-timeout: 500ms
+  jackson:
+    time-zone: UTC
+  mvc:
+    problemdetails:
+      enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+app:
+  seed: ${SEED_DEMO:true}
+  sandbox: ${PAYMENT_SANDBOX:true}
+  demo-password: ${DEMO_PASSWORD}
+  webhook-secret: ${PAYMENT_WEBHOOK_SECRET}
+  secure-cookie: ${SECURE_COOKIE:false}
+  public-url: ${PUBLIC_URL:http://localhost:4280}
+  worker: ${WORKER_ENABLED:true}

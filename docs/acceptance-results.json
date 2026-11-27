@@ -1,0 +1,25 @@
+{
+  "run": "22021b34b",
+  "date": "2026-11-11T12:22:31Z",
+  "base": "http://127.0.0.1:4280",
+  "resilience": true,
+  "passed": 16,
+  "checks": [
+    "RBAC: visitor/customer/staff/manager/admin",
+    "Discovery filters, coverage, pagination",
+    "Cart variants/add-ons, notes, quantity and single restaurant",
+    "Checkout refuses address outside service radius",
+    "Changed price requires consent; unavailable item rejected; cache invalidation",
+    "Order idempotency, immutable snapshots and cross-account isolation",
+    "Forged webhook rejected; verified repeated webhook is idempotent",
+    "Complete fulfillment state machine, operational delivery authorization and one review",
+    "Failed/expired payments never reach restaurant active list",
+    "Rejection and cancellation trigger refunds; administrative partial refund",
+    "Concurrent promotion quota cannot be exceeded",
+    "Password reset token expires/one-time and revokes old sessions",
+    "Queued in-app notifications and read state",
+    "Restaurant/admin reporting, transaction search, audit and health",
+    "Redis outage: DB checkout and PostgreSQL worker fallback preserve transactions",
+    "Worker retries, dead-letter state and manual retry"
+  ]
+}

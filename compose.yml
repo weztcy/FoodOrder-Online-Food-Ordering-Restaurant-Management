@@ -1,0 +1,75 @@
+name: foodorder
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: foodorder
+      POSTGRES_USER: foodorder
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run scripts/setup.ps1 first}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    ports: [127.0.0.1:55480:5432]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U foodorder -d foodorder]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server --appendonly yes --maxmemory 128mb --maxmemory-policy volatile-lru
+    volumes: [redis_data:/data]
+    ports: [127.0.0.1:56380:6379]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://database:5432/foodorder
+      DB_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET}
+      PAYMENT_SANDBOX: ${PAYMENT_SANDBOX:-true}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:4280}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+      WORKER_ENABLED: 'false'
+    ports: [127.0.0.1:5280:8080]
+    depends_on:
+      database: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://localhost:8080/actuator/health]
+      interval: 10s
+      start_period: 60s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  worker:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://database:5432/foodorder
+      DB_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET}
+      PAYMENT_SANDBOX: ${PAYMENT_SANDBOX:-true}
+      SEED_DEMO: 'false'
+      WORKER_ENABLED: 'true'
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:4280}
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: [127.0.0.1:4280:80]
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  postgres_data:
+  redis_data:

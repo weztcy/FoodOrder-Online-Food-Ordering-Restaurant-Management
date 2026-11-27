@@ -1,0 +1,17 @@
+{
+  "run": "ac93e8db",
+  "date": "2026-11-11T12:19:23Z",
+  "passed": 10,
+  "checks": [
+    "Admin category create/rename/reorder/deactivate and public invalidation",
+    "Restaurant menu/category CRUD, options, archive and ownership",
+    "Restaurant profile update appears in public catalog",
+    "Staff invitation, limited permissions and session revocation on suspension",
+    "Restaurant registration with manager, approval and suspension",
+    "Customer suspension/reactivation and one-use verification token",
+    "Platform settings save and safe public configuration",
+    "Filtered reports, real CSV export and date/restaurant transaction filters",
+    "Scheduled payment expiration without client callback",
+    "Scheduled restaurant timeout triggers rejection and queued refund"
+  ]
+}
